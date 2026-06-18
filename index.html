@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocofleur Patisserie - Brigadeiros Gourmet e Tortas Artesanais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="logo-container">
+                <img src="https://via.placeholder.com/200x200/EFDAD3/1E1E1E?text=Chocofleur" alt="Chocofleur Patisserie" class="logo">
+            </div>
+            
+            <h1 class="hero-title">Chocofleur Patisserie</h1>
+            <p class="hero-subtitle">Brigadeiros Gourmet e Tortas Artesanais</p>
+            
+            <p class="hero-description">
+                Sofisticação e sabor em cada detalhe. Criações exclusivas para tornar seus momentos especiais ainda mais doces.
+            </p>
+            
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="openAttendantSelector()">
+                    <span>📱</span> Fazer Pedido via WhatsApp
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToMenu()">Ver Cardápio</button>
+            </div>
+            
+            <div class="hero-info">
+                <p>📍 Salgado Filho, 2044 | ⏰ 11h às 20h</p>
+                <p>Pedidos apenas por agendamento</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nosso Cardápio</h2>
+                <p>Descubra nossa seleção de brigadeiros gourmet, centos artesanais e tortas notificadas</p>
+            </div>
+
+            <!-- Menu Tabs -->
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="switchTab('box30')">Box 30 Unidades</button>
+                <button class="tab-btn" onclick="switchTab('centos')">Centos</button>
+                <button class="tab-btn" onclick="switchTab('tortas')">Tortas</button>
+            </div>
+
+            <!-- Box 30 -->
+            <div id="box30" class="tab-content active">
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Box+Classica" alt="Box 30 - Linha Clássica">
+                        <h3>Box 30 unidades - Linha Clássica</h3>
+                        <p class="product-description">Box com 30 unidades de brigadeiros da linha clássica feita com chocolate belga e cobertura de granulado.</p>
+                        <button class="flavor-btn" onclick="openFlavorModal(['Chocolate', 'Brigadeiro Branco', 'Brigadeiro Negresco', 'Chocolate com Avelã', 'Brigadeiro de Doce de Leite'])">5 sabores disponíveis →</button>
+                        <div class="product-footer">
+                            <span class="price">R$ 79,00</span>
+                            <button class="btn-order" onclick="selectProduct('Box 30 - Linha Clássica', 79.00)">Pedir</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Box+Nobre" alt="Box 30 - Linha Nobre">
+                        <h3>Box 30 unidades - Linha Nobre</h3>
+                        <p class="product-description">Box com 30 unidades de brigadeiros da linha nobre com ingredientes premium e acabamento sofisticado.</p>
+                        <button class="flavor-btn" onclick="openFlavorModal(['Brigadeiro de Champagne', 'Brigadeiro de Pistache', 'Brigadeiro de Café Expresso', 'Brigadeiro de Frutas Vermelhas', 'Brigadeiro de Chocolate 70%'])">5 sabores disponíveis →</button>
+                        <div class="product-footer">
+                            <span class="price">R$ 117,00</span>
+                            <button class="btn-order" onclick="selectProduct('Box 30 - Linha Nobre', 117.00)">Pedir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Centos -->
+            <div id="centos" class="tab-content">
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Centos+Classica" alt="Centos - Linha Clássica">
+                        <h3>Centos - Linha Clássica</h3>
+                        <p class="product-description">100 brigadeiros da linha clássica, perfeito para eventos e celebrações.</p>
+                        <button class="flavor-btn" onclick="openFlavorModal(['Chocolate', 'Brigadeiro Branco', 'Brigadeiro Negresco', 'Chocolate com Avelã', 'Brigadeiro de Doce de Leite', 'Chocolate com Morango'])">6 sabores disponíveis →</button>
+                        <div class="product-footer">
+                            <span class="price">R$ 200,00</span>
+                            <button class="btn-order" onclick="selectProduct('Centos - Linha Clássica', 200.00)">Pedir</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Centos+Misto" alt="Centos - Misto">
+                        <h3>Centos - Misto</h3>
+                        <p class="product-description">100 brigadeiros com mistura de sabores clássicos e nobres.</p>
+                        <button class="flavor-btn" onclick="openFlavorModal(['Chocolate', 'Brigadeiro Branco', 'Brigadeiro de Champagne', 'Brigadeiro de Pistache', 'Chocolate com Avelã', 'Brigadeiro de Café Expresso'])">6 sabores disponíveis →</button>
+                        <div class="product-footer">
+                            <span class="price">R$ 265,00</span>
+                            <button class="btn-order" onclick="selectProduct('Centos - Misto', 265.00)">Pedir</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Doces+Finos" alt="Centos - Doces Finos">
+                        <h3>Centos - Doces Finos</h3>
+                        <p class="product-description">100 brigadeiros premium com ingredientes selecionados e acabamento de luxo.</p>
+                        <button class="flavor-btn" onclick="openFlavorModal(['Brigadeiro de Champagne', 'Brigadeiro de Pistache', 'Brigadeiro de Café Expresso', 'Brigadeiro de Frutas Vermelhas', 'Brigadeiro de Chocolate 70%', 'Brigadeiro de Trufa'])">6 sabores disponíveis →</button>
+                        <div class="product-footer">
+                            <span class="price">R$ 379,00</span>
+                            <button class="btn-order" onclick="selectProduct('Centos - Doces Finos', 379.00)">Pedir</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Centos+Nobre" alt="Centos - Linha Nobre">
+                        <h3>Centos - Linha Nobre</h3>
+                        <p class="product-description">100 brigadeiros da linha nobre, a escolha perfeita para impressionar.</p>
+                        <button class="flavor-btn" onclick="openFlavorModal(['Brigadeiro de Champagne', 'Brigadeiro de Pistache', 'Brigadeiro de Café Expresso', 'Brigadeiro de Frutas Vermelhas', 'Brigadeiro de Chocolate 70%', 'Brigadeiro de Trufa'])">6 sabores disponíveis →</button>
+                        <div class="product-footer">
+                            <span class="price">R$ 330,00</span>
+                            <button class="btn-order" onclick="selectProduct('Centos - Linha Nobre', 330.00)">Pedir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tortas -->
+            <div id="tortas" class="tab-content">
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Torta+Limao" alt="Torta de Limão">
+                        <h3>Torta de Limão</h3>
+                        <p class="product-description">Torta refrescante com massa amanteigada, recheio cremoso de limão siciliano e cobertura de merengue.</p>
+                        <p class="product-note">Disponível apenas para pedidos agendados</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 139,00</span>
+                            <button class="btn-order" onclick="selectProduct('Torta de Limão', 139.00)">Pedir</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Torta+Choconinho" alt="Torta Choconinho">
+                        <h3>Torta Choconinho</h3>
+                        <p class="product-description">Deliciosa combinação de chocolate belga com brigadeiro cremoso, finalizada com granulado de chocolate.</p>
+                        <p class="product-note">Disponível apenas para pedidos agendados</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 169,00</span>
+                            <button class="btn-order" onclick="selectProduct('Torta Choconinho', 169.00)">Pedir</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Torta+Aurora" alt="Torta Aurora">
+                        <h3>Torta Aurora</h3>
+                        <p class="product-description">Torta sofisticada com camadas de chocolate branco e frutas vermelhas, um verdadeiro espetáculo visual.</p>
+                        <p class="product-note">Disponível apenas para pedidos agendados</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 169,00</span>
+                            <button class="btn-order" onclick="selectProduct('Torta Aurora', 169.00)">Pedir</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Torta+Banoffe" alt="Torta Banoffe">
+                        <h3>Torta Banoffe</h3>
+                        <p class="product-description">Combinação irresistível de banana, doce de leite e chocolate, com cobertura de chantilly.</p>
+                        <p class="product-note">Disponível apenas para pedidos agendados</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 169,00</span>
+                            <button class="btn-order" onclick="selectProduct('Torta Banoffe', 169.00)">Pedir</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Torta+Chocofleur" alt="Torta Chocofleur">
+                        <h3>Torta Chocofleur</h3>
+                        <p class="product-description">Nossa torta assinatura: chocolate belga, brigadeiro gourmet e um toque especial de café expresso.</p>
+                        <p class="product-note">Disponível apenas para pedidos agendados</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 169,00</span>
+                            <button class="btn-order" onclick="selectProduct('Torta Chocofleur', 169.00)">Pedir</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/300x300/C6A99B/1E1E1E?text=Cheesecake+Morango" alt="Cheesecake de Morango">
+                        <h3>Cheesecake de Morango</h3>
+                        <p class="product-description">Deliciosa cheesecake com recheio cremoso de cream cheese, finalizada com geleia de morango e morangos inteiros.</p>
+                        <p class="product-note">Disponível apenas para pedidos agendados</p>
+                        <div class="product-footer">
+                            <span class="price">R$ 169,00</span>
+                            <button class="btn-order" onclick="selectProduct('Cheesecake de Morango', 169.00)">Pedir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="menu-note">Importante: Todos os produtos estão disponíveis apenas para pedidos agendados. Entre em contato conosco via WhatsApp.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre a Chocofleur</h2>
+                    <p>A Chocofleur Patisserie nasceu da paixão por criar doces sofisticados e memoráveis. Cada brigadeiro, cada torta é preparada com ingredientes premium e muito carinho.</p>
+                    <p>Acreditamos que os detalhes fazem a diferença. Por isso, utilizamos chocolates especiais, receitas exclusivas e técnicas refinadas para garantir que cada criação seja uma verdadeira obra de arte culinária.</p>
+                    <p>Nossos brigadeiros gourmet e tortas artesanais são perfeitos para celebrações especiais, eventos corporativos e momentos que merecem um toque de sofisticação.</p>
+                </div>
+                <div class="about-values">
+                    <div class="value-item">
+                        <span class="value-icon">✨</span>
+                        <h3>Qualidade</h3>
+                        <p>Ingredientes premium selecionados</p>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-icon">🎨</span>
+                        <h3>Criatividade</h3>
+                        <p>Receitas exclusivas e inovadoras</p>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-icon">❤️</span>
+                        <h3>Dedicação</h3>
+                        <p>Feito com amor e atenção</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Entre em Contato</h2>
+                <p>Estamos prontos para receber seu pedido e tornar sua celebração ainda mais doce</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>📱 WhatsApp</h3>
+                    <p class="contact-info">(69) 99927-8229</p>
+                    <button class="btn btn-primary" onclick="openAttendantSelector()">Enviar Mensagem</button>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📷 Instagram</h3>
+                    <p class="contact-info">@chocofleurbr</p>
+                    <a href="https://www.instagram.com/chocofleurbr/" target="_blank" class="btn btn-primary">Seguir</a>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📍 Localização</h3>
+                    <p class="contact-info">Salgado Filho, 2044</p>
+                    <a href="https://www.google.com/maps/search/Salgado+Filho+2044" target="_blank" class="btn btn-primary">Ver no Mapa</a>
+                </div>
+
+                <div class="contact-card">
+                    <h3>⏰ Horário</h3>
+                    <p class="contact-info">11h às 20h</p>
+                    <p class="contact-note">Pedidos apenas por agendamento</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>Chocofleur Patisserie</h3>
+                    <p>Brigadeiros gourmet e tortas artesanais sofisticadas.</p>
+                </div>
+                <div>
+                    <h4>Contato</h4>
+                    <p>(69) 99927-8229</p>
+                    <p>@chocofleurbr</p>
+                </div>
+                <div>
+                    <h4>Horário</h4>
+                    <p>11h às 20h</p>
+                    <p>Salgado Filho, 2044</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chocofleur Patisserie. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Attendant Selector Modal -->
+    <div id="attendantModal" class="modal" style="display: none;">
+        <!-- Modal oculto, não será usado -->
+    </div>
+
+    <!-- Flavor Modal -->
+    <div id="flavorModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Sabores Disponíveis</h2>
+                <button class="close-btn" onclick="closeFlavorModal()">&times;</button>
+            </div>
+            <div id="flavorsList" class="flavors-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
